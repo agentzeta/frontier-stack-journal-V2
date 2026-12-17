@@ -153,7 +153,7 @@ export const articles = [
     "sources": [
       [
         "Google, AI in Science research update, 15 December 2026",
-        "https://blog.google/innovation-and-ai/technology/ai/ai-science-research-december-2026/"
+        "https://arxiv.org/abs/2609.28504"
       ]
     ],
     "kind": "Analysis",
@@ -175,7 +175,7 @@ export const articles = [
     "sources": [
       [
         "National Academies, Reproducibility and Replicability in Science",
-        "https://www.nationalacademies.org/projects/DBASSE-BBCSS-17-03/publication/25303"
+        "https://doi.org/10.17226/25303"
       ]
     ],
     "kind": "Analysis",
@@ -241,7 +241,7 @@ export const articles = [
     "sources": [
       [
         "National Academies, Reproducibility and Replicability in Science",
-        "https://www.nationalacademies.org/projects/DBASSE-BBCSS-17-03/publication/25303"
+        "https://doi.org/10.17226/25303"
       ]
     ],
     "kind": "Analysis",
@@ -313,5 +313,28 @@ export const articles = [
     "date": "December 2026",
     "byline": "Frontier Stack Journal",
     "minutes": 2
+  },
+  {
+    "id": "evaluating-agents",
+    "section": "Systems",
+    "title": "The Next Platform War Is About Evaluation",
+    "deck": "A shared way to specify tasks may matter as much as the models competing to solve them.",
+    "lead": "In software engineering, a test that can be run twice is more useful than a demonstration that can only be watched once. The same principle is beginning to shape how AI agents are built.",
+    "body": [
+      "The team behind Terminal-Bench has developed Harbor, a framework for defining and running agent evaluations. In December 2026 investors announced a $60 million seed round for Manifest, the company developing the Harbor ecosystem. The significance is not the financing alone: a common task format can reduce the friction of comparing agents, environments and verifiers.",
+      "A task specification is not a guarantee that the test measures the intended capability. An agent may find a shortcut, exploit an overly narrow verifier or fail in a setting that the task never anticipates. An evaluation platform must make these weaknesses easier to measure and correct, not merely increase the number of trials.",
+      "Scientific research adds another complication. A statistical procedure can reproduce a finding without justifying its interpretation. An evaluation should therefore distinguish a completed workflow from the specific claim its evidence supports. The demand for shared evaluation infrastructure creates a research opportunity, not proof that scientific judgment has been automated.",
+      "The most interesting platforms will compete on the quality of their tasks and feedback, the repeatability of the environment, and the cost of obtaining an independently useful result. A leaderboard without these qualifications is an invitation to optimise the wrong thing."
+    ],
+    "sources": [
+      [
+        "Amplify Partners, investment announcement",
+        "https://www.amplifypartners.com/blog-posts/announcing-our-investment-in-harbor"
+      ]
+    ],
+    "kind": "Analysis",
+    "date": "December 2026",
+    "byline": "Frontier Stack Journal",
+    "minutes": 3
   }
 ];
