@@ -1,5 +1,198 @@
 export const articles = [
   {
+    "id": "hardware-proof",
+    "section": "Research",
+    "title": "Hardware's next bottleneck is proof, not design",
+    "deck": "AI could accelerate physical engineering. The valuable infrastructure may be what turns a promising simulation into a decision an engineer can defend.",
+    "lead": "A designer can now ask a model for ten variants of a component before lunch. A factory cannot necessarily manufacture ten variants before dinner. The gap between those two clocks is where the next frontier of AI-assisted engineering becomes interesting.",
+    "body": [
+      "In its 2027 predictions, Andreessen Horowitz argues that creative physical design may follow code as a major AI use case, while acknowledging that the physical world is less deterministic. This is not simply a prediction that CAD will acquire a chatbot. It implies a changing relationship between search, verification and capital expenditure.",
+      "A software team can compile a candidate, run an automated test and discard the change. A mechanical engineer must contend with material variation, tolerances, meshing assumptions, supplier availability and, ultimately, the behaviour of manufactured parts. Simulation can reduce the number of experiments but cannot make them unnecessary.",
+      "Imagine a team optimising a pressure-loaded bracket. An AI suggests a lighter geometry that passes a numerical stress analysis. The result is useful only in relation to the assumed loads, material model, boundary conditions, mesh resolution and intended manufacturing process. Changing the supplier or alloy may change which assumptions are defensible. A physical test might reveal a failure mechanism absent from the simulation. The winning team is the one that learns quickly from such discrepancies, not necessarily the one that generates the most geometry.",
+      "This is why the metaphor of continuous integration needs care. Modern software engineering gives us reusable test environments. Hardware needs something additional: an account of the relationship between digital predictions and observations of particular physical specimens.",
+      "Verification and validation of models are not new. NASA's standard for models and simulations, NASA-STD-7009B, describes requirements for model development, use and defined acceptance criteria. Engineers have long understood that a computationally sound numerical model and a sufficiently representative model of physical behaviour are different achievements.",
+      "What AI changes is the volume and pace of candidate designs. The task is to make established engineering disciplines practical at that new pace.",
+      "An effective engineering workflow would preserve the circumstances of each result: what was being assessed, which assumptions were used, how the measurement was obtained, where uncertainty remains, and which human engineer accepted the conclusion.",
+      "Tests would be chosen for their ability to eliminate consequential uncertainty. Repeating a simulation under identical assumptions can establish computational repeatability. Comparing its predictions with held-out physical measurements can test a different proposition. Neither alone proves safe use in all environments.",
+      "The commercial opportunity may therefore arrive as an integration with existing CAD, simulation and laboratory systems, rather than a new universal design tool. A small manufacturer facing expensive repeat tests might pay for a review that can identify needless rework and missing validation evidence. A large engineering company might value traceability between design revisions and test results. These are customer hypotheses, not validated savings.",
+      "A credible experiment would choose a modest, non-safety-critical component, define acceptance criteria in advance, compare operations against a conventional engineer-led workflow, and track test time, material costs, failed assumptions and physical measurement errors. It would report where the accelerated design process performs worse, not simply exhibit successful parts.",
+      "There is a wider consequence. The most interesting proprietary assets might be the accumulated relationships between design decisions, simulation assumptions and physical outcomes. Designs alone can be generated cheaply. Carefully documented experience of what does and does not work is harder to obtain.",
+      "The companies that learn to capture that experience without pretending simulation is reality may create a durable advantage. The future of physical AI is not a world in which engineers stop testing. It is a world in which the economics of deciding what to test become much more important."
+    ],
+    "sources": [
+      [
+        "Andreessen Horowitz, Big Ideas 2027: Part 1 (16 Dec 2026).",
+        "https://a16z.com/newsletter/big-ideas-2027-part-1/"
+      ],
+      [
+        "NASA-STD-7009B, Standard for Models and Simulations (2024).",
+        "https://standards.nasa.gov/standard/nasa/nasa-std-7009"
+      ]
+    ],
+    "kind": "Perspective",
+    "date": "December 2026",
+    "byline": "Frontier Stack Journal",
+    "minutes": 3
+  },
+  {
+    "id": "ai-patch-release",
+    "section": "Systems",
+    "title": "When the AI writes the patch, who owns the release?",
+    "deck": "The rise of autonomous software maintenance puts a familiar problem in unfamiliar hands: deciding which changes may reach production.",
+    "lead": "It is easy to celebrate an agent that fixes a bug. It is harder to decide whether that agent should be allowed to ship the fix.",
+    "body": [
+      "The difference is becoming commercially significant. As coding assistants develop into agents that inspect repositories, create branches and propose modifications, enterprises may increasingly receive competent software changes from parties outside their own engineering teams. Andreessen Horowitz's 2027 predictions contemplate precisely this evolution, alongside greater use of evaluation and formal methods.",
+      "The software supply chain already has mechanisms for evaluating changes. Required checks, protected branches, review rules and deployment controls are established tools. GitHub's own documentation explains how required checks can restrict merging and how an organisation can designate a particular integration as the expected source of a check. NIST's Secure Software Development Framework includes provenance and security requirements for software releases. The SLSA framework describes verifiable provenance for software artifacts.",
+      "AI does not render these practices obsolete. It increases the frequency and diversity of changes they may need to govern.",
+      "Consider a contracted software maintenance provider. Its agent identifies an error, proposes a patch and produces a passing test report. Between the evaluation and the intended merge, another authorised contributor changes the code. The earlier tests may no longer establish what they seemed to establish. Even a technically correct patch might conflict with the purchaser's maintenance window, security policy or approval requirements.",
+      "The organisation receiving the proposal needs to answer several materially different questions: did the patch pass meaningful checks; is the tested software the software being released; is the change permitted; and who accepts responsibility for the result?",
+      "A single score cannot answer them all.",
+      "A test suite describes a set of properties under particular conditions. It does not define who can deploy a change, grant the rights to release it, or ensure that an organisation's operating conditions have remained unchanged. Nor can a formal proof of a particular specification establish that every decision-relevant property was included in the specification.",
+      "A plausible emerging market sits between development tools and the people accountable for production. Its purpose would be to make the existing checks usable when AI-generated changes arrive from many sources, using different tools, under different commercial arrangements.",
+      "Such a company should begin by integrating with existing infrastructure rather than replacing Git hosting, CI platforms or identity systems. It could help an enterprise inventory the checks on external contributions, make evaluations easier to inspect, and expose ambiguity about what has been authorised. Low-risk changes with straightforward rollback may be treated differently from modifications with permanent consequences or expansive access.",
+      "There is a special danger in designing these products around automatic approval. Every new convenience creates a new dependency. If a test provider is compromised, a check incomplete, or a specification wrong, a reassuring interface may conceal the problem. The product must display unresolved questions and support refusal and escalation. It should be evaluated against intentionally stale, wrong and incomplete evidence, as well as valid changes, preferably with independent oversight.",
+      "An initial pilot need not touch production. A customer could supply anonymised records from historical pull requests and ask whether a new review workflow reliably identifies changes that would have required additional checks. Compare its judgement with the organisation's actual engineering policies and independent reviewers. Measure material omissions, false alarms, time taken and changes in reviewer workload.",
+      "Only after a shadow-mode pilot establishes its limitations should the organisation decide whether any part of the process can be automated.",
+      "The real advance may not be that machines write perfect code. It may be that organisations learn to absorb far more machine-generated work without losing the ability to determine what they have accepted and why."
+    ],
+    "sources": [
+      [
+        "Andreessen Horowitz, Big Ideas 2027: Parts 1–2 (16 Dec 2026).",
+        "https://a16z.com/newsletter/big-ideas-2027-part-2/"
+      ],
+      [
+        "GitHub, About protected branches.",
+        "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches"
+      ],
+      [
+        "NIST SP 800-218, Secure Software Development Framework v1.1 (2022).",
+        "https://csrc.nist.gov/pubs/sp/800/218/final"
+      ],
+      [
+        "SLSA v1.2, Provenance.",
+        "https://slsa.dev/spec/v1.2/provenance"
+      ]
+    ],
+    "kind": "Perspective",
+    "date": "December 2026",
+    "byline": "Frontier Stack Journal",
+    "minutes": 3
+  },
+  {
+    "id": "science-road-not-taken",
+    "section": "Science",
+    "title": "Science's overlooked dataset: the road not taken",
+    "deck": "Training AI to perform research may require learning from the experiments researchers abandoned, corrected and could not explain.",
+    "lead": "A scientific paper is a polished account of a result. A research laboratory is a less orderly place. Instruments fail, sample preparations drift, measurements conflict with expectations and promising ideas turn out not to work.",
+    "body": [
+      "These episodes are rarely the centrepiece of a publication. Yet they may contain valuable information for an AI system trying to learn how science is actually performed.",
+      "In the first part of its 2027 predictions, Andreessen Horowitz explores the possibility of training models on the activities of scientists, drawing attention to experimental notebooks, instrument records and simulations. The argument is compelling, but it also raises a question: which of those records can support reliable learning?",
+      "An experiment that produces an unanticipated outcome can be informative. It can also be uninformative because the protocol failed. These cases should not be conflated.",
+      "Imagine a laboratory testing an intervention against a control. An apparently negative result might reflect insufficient statistical power, errors in sample preparation, a defective instrument or a genuinely absent effect under the tested conditions. A notebook entry saying \"didn't work\" cannot distinguish those explanations. Conversely, a positive-looking signal need not establish the intended causal result if selection and measurement decisions confound it.",
+      "Building a scientific AI from records of outcomes therefore requires more than transcribing notebooks. The data must preserve the question, relevant methods, attempted procedures, controls and limitations. It must distinguish the scientist's provisional interpretation from an independently supported conclusion.",
+      "This distinction matters because an AI model can learn a laboratory's habits as readily as it can learn a laboratory's expertise. A distinctive workflow may reflect genuine tacit knowledge, but it may also reproduce its blind spots.",
+      "The FAIR principles for scientific data stewardship, published in 2016, already emphasised making data findable, accessible, interoperable and reusable, including to machines. The W3C PROV ontology provides vocabulary for expressing the origin, derivation and responsible actors of records. These provide useful foundations; neither automatically establishes the validity of an experimental conclusion.",
+      "The richest opportunity may lie in comparing successive investigator decisions: why a protocol changed, why an anomaly triggered further tests, and why a result was not pursued. These are the moments where judgement manifests itself.",
+      "A serious effort to use such material should not erase failed attempts or automatically equate the judgement of an expert with ground truth. It should preserve uncertainty and the distinction between technical failures and negative experimental results. Independent adjudication becomes especially important where the source records are incomplete or interpretations conflict.",
+      "There are institutional obstacles. Laboratories may regard protocols, negative results and instrument records as commercially sensitive. Research involving humans can entail additional consent and privacy requirements. Data contracts must specify ownership, permitted uses and whether training is authorised. A useful archive is not automatically an ethically or legally available training corpus.",
+      "The first valuable service may be mundane. Help one research group retrieve previously attempted experiments, detect missing controls in its own records and identify questions that still require evidence. A successful initial deployment would make investigators' existing work easier rather than promising autonomous discoveries.",
+      "Then compare whether an AI assistant trained or evaluated with properly curated histories performs better on new research tasks. Use held-out studies, assess both successful and failed decisions, and avoid rewarding a system simply because its answers resemble the historical scientist's narrative.",
+      "The success criterion is not how many papers it generates. It is whether it makes research decisions that withstand further evaluation.",
+      "The next great dataset for scientific AI might therefore look less like an archive of Nobel Prize papers and more like the annotated working notebooks of ordinary researchers. Its value would reside in the record of uncertainty, judgement and correction: the reality of science before the prose has been polished."
+    ],
+    "sources": [
+      [
+        "Andreessen Horowitz, Big Ideas 2027: Part 1, Lisha Li (16 Dec 2026).",
+        "https://www.a16z.news/p/big-ideas-2027-part-1"
+      ],
+      [
+        "Wilkinson et al., The FAIR Guiding Principles for scientific data management and stewardship, Scientific Data 3, 160018 (2016).",
+        "https://doi.org/10.1038/sdata.2016.18"
+      ],
+      [
+        "W3C, PROV-O: The PROV Ontology (2013).",
+        "https://www.w3.org/TR/prov-o/"
+      ]
+    ],
+    "kind": "Perspective",
+    "date": "December 2026",
+    "byline": "Frontier Stack Journal",
+    "minutes": 3
+  },
+  {
+    "id": "interview-after-coding",
+    "section": "Society",
+    "title": "The interview after the coding interview",
+    "deck": "When excellent code can be generated in minutes, assessing a person's ability to correct, improve and take responsibility for AI-generated work becomes more interesting.",
+    "lead": "A conventional technical interview rewards a candidate who produces an answer under artificial constraints. An AI-enabled workplace, by contrast, increasingly asks people to inspect, improve and verify answers produced quickly by machines.",
+    "body": [
+      "Andreessen Horowitz's 2027 predictions propose that interviews will become more concerned with how candidates revise AI responses. This is a useful hypothesis, not a verdict that conventional interviews have already become obsolete.",
+      "Suppose two candidates are given an automated analysis of four fictional data tables. One candidate accepts it immediately. Another notices that missing entries were counted in the denominator, fixes the error and checks that an ordinary input still produces the expected result. A third recognises that the report is ambiguous about the intended measurement and requests clarification before proceeding.",
+      "Traditional interview scoring might reward the second candidate with the right numerical answer. A richer exercise would also ask whether the candidate understood the source of the error, preserved existing valid behaviour, and recognised uncertainty.",
+      "Not every task should require an elaborate agent workflow. Most routine tasks benefit from an uncomplicated answer. The most skilled operator may be the one who knows when additional computation is unnecessary, when a direct calculation is sufficient, and when human judgement should override a model suggestion.",
+      "In December 2026, a16z announced its investment in Manifest, the company associated with Harbor, describing a shared representation for tasks and infrastructure for evaluating agents. Harbor's public documentation describes configurable task environments. That capability could be used to develop reproducible technical exercises alongside more conventional work samples.",
+      "But an agent evaluation is not automatically a valid human assessment. Changing the model, interface, allowed tools or time limit can change what the task measures. Giving candidates undisclosed differences in available assistance could make comparisons misleading. Whether the resulting scores predict job performance is an empirical question.",
+      "A good revision exercise should contain at least three types of challenge: a clear defect, an ordinary case where no correction is necessary, and an ambiguous result for which the appropriate response might be to ask a question.",
+      "A candidate can then be evaluated on the quality of the correction, the preservation of correct behaviour, the explanation of their decisions, and their ability to communicate limits. An interviewer should distinguish a deterministic test of a particular answer from the more subjective evaluation of an explanation. Human review remains valuable.",
+      "This principle matters beyond recruitment. Managers evaluating AI-assisted work should recognise that output quality alone does not establish how a person reached a result, how much effort was involved, or whether the result is safe to use.",
+      "A specialised platform might begin as a collection of job-relevant revision tasks for small teams, or as a training tool that helps engineers practise reviewing generated work. It should not present a synthetic benchmark score as a universal measure of intelligence or professional competence.",
+      "Before using scores to inform employment decisions, designers need to examine role relevance, repeatability, accessibility and fairness. Candidates should have a transparent process and reasonable opportunities to describe constraints. The problem is to design meaningful work samples, not to invent a new automated filter with impressive-looking numbers.",
+      "There is a more humane interpretation of AI's effect on work. If producing a first draft becomes less scarce, the qualities that matter include discernment, patience with ambiguity, the courage to reject plausible nonsense and the ability to improve a system without making it less reliable.",
+      "A well-designed interview might finally give those qualities room to be seen."
+    ],
+    "sources": [
+      [
+        "Andreessen Horowitz, Big Ideas 2027: Part 2 (16 Dec 2026).",
+        "https://www.a16z.news/p/big-ideas-2027-part-2"
+      ],
+      [
+        "Andreessen Horowitz, Investing in Manifest (15 Dec 2026).",
+        "https://a16z.com/announcement/investing-in-manifest/"
+      ],
+      [
+        "Harbor, Task Environment documentation.",
+        "https://github.com/harbor-framework/harbor/blob/main/docs-mintlify/tasks/environment.mdx"
+      ]
+    ],
+    "kind": "Perspective",
+    "date": "December 2026",
+    "byline": "Frontier Stack Journal",
+    "minutes": 3
+  },
+  {
+    "id": "agent-economy-institutions",
+    "section": "Industry",
+    "title": "The agent economy needs an institution, not just an interface",
+    "deck": "As AI systems increasingly negotiate and buy on our behalf, the infrastructure that matters may be how commitments are understood, authorised and resolved.",
+    "lead": "Imagine asking an assistant to arrange a small business's recurring procurement. The assistant receives three quotations, negotiates a discount and selects a supplier. Its conversation looks sensible. The resulting commitment, however, is quite different from a friendly exchange of messages.",
+    "body": [
+      "Who is the purchaser? Does the assistant have authority to make a recurring rather than one-time purchase? What happens if delivery dates change, the chosen supplier cannot perform, or circumstances change before the payment is made?",
+      "The economics of agent-to-agent commerce will depend on the answers to such questions.",
+      "Andreessen Horowitz's 2027 predictions include agents coordinating purchases, negotiating with one another and arranging real-world services through conversational channels. These ideas describe a plausible evolution of digital commerce, but they also expose an old institutional problem.",
+      "A marketplace is not only a search interface. It is a collection of rules, identities, relationships, commitments and dispute mechanisms. Humans working inside businesses learn those distinctions over years of practice. An AI system may produce an attractive bargain without understanding which commitments it may make.",
+      "The initial commercial opportunity is likely to be narrower than a universal clearinghouse for agentic commerce. Procurement teams have recurring spend categories, existing suppliers, defined approval processes and familiar disputes. A workflow that improves one of these areas under controlled conditions gives a founder a better route to actual customers than a marketplace that immediately needs thousands of buyer and seller agents.",
+      "The parties to a transaction need more than a transcript. A quoted price may not include delivery. A favourable discount may require a larger order. A negotiation may be provisional until explicitly accepted. An instruction to research suppliers is different from permission to enter a contract.",
+      "Existing identity, commerce and payment infrastructures already offer extensive mechanisms for authorisation, settlement, recordkeeping and disputes. New systems should be built with those existing institutions rather than assume that a new AI interface replaces them.",
+      "Start with a purchasing workflow that makes no binding payments. A buyer supplies a requirement, approved vendors and a spending constraint. A supervised AI assistant collects fictional or permitted quotations and returns a comparison for human review. It may propose a next step, but it cannot commit funds.",
+      "This narrower product could establish whether the AI saves procurement staff time, makes terms easier to compare and reduces misunderstandings. In a later stage, a business could decide whether to permit execution of a specific class of low-risk transactions through its existing procurement system.",
+      "The measures that matter include time to a valid quotation, material omissions of terms, rejected proposals, erroneous commitments and ease of resolving discrepancies. The system would need to handle both normal requests and ambiguous instructions. A prototype that succeeds only in a frictionless demonstration has not yet established commercial value.",
+      "The first era of digital commerce connected consumers to product catalogues. A later era made platforms central to discovery, payment and fulfilment. Agent-assisted commerce could reorganise how requirements reach sellers and how offers are compared.",
+      "If that happens, the durable participants may be those that solve the unglamorous problems of dependable delegation, transparent commitments and disputes across multiple channels. The interface that negotiates most convincingly is not necessarily the system that businesses can most confidently use.",
+      "There is a public interest here, too. Automated negotiations should not silently remove meaningful customer control. A good intermediary should make terms clear and leave a practical route to challenge mistakes.",
+      "Intelligence may become an important input into economic coordination. It is not a substitute for the institutions that give that coordination meaning."
+    ],
+    "sources": [
+      [
+        "Andreessen Horowitz, Big Ideas 2027: Part 2 (16 Dec 2026).",
+        "https://www.a16z.news/p/big-ideas-2027-part-2"
+      ]
+    ],
+    "kind": "Perspective",
+    "date": "December 2026",
+    "byline": "Frontier Stack Journal",
+    "minutes": 3
+  },
+  {
     "id": "inference-systems",
     "section": "Systems",
     "title": "Inference Is Becoming a System",
