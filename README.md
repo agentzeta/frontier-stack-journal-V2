@@ -1,6 +1,7 @@
-# Frontier Stack Journal V2
+# Frontier Stack Journal • December 2026
 
-A public editorial edition built on V3’s typography, ivory palette, masthead and asymmetric reading design. Fourteen edited articles across research, systems, industry, science, society and ideas. Deep-linkable article view, search, desk filters, plain-text export and genuine email contact links. No fake subscription or sponsor registration backend. No internal prospect lists, research dossiers, speculative investment matrices or patent-sensitive drafts copied into this public repository. V3 remains unchanged. The new texts are editorial analysis; human editorial sign-off and source review are required before public promotion.
+24 editorial articles. The primary reading routes are /#articles and /#article=human-approval. The index is cross-disciplinary and has a dedicated Security desk. The Markdown edition is in docs/Compendium.md. Five earlier article paths remain as updated reading copies.
 
-## Deploy
-Node 22.12+, Vite preset, root ./, npm install, npm run build, dist. No keys or backend required. Generate and commit lockfile after successful install. Browser/build verification not performed in the connector session.
+Use Node 22.12 or a later 22.x release for the configured Vercel runtime. From the root run npm ci, npm run lint, npm run build and npm run preview. Output directory dist. No API keys or database required. Local validation used Node 24 with the same lockfile. External font requests fall back to system fonts.
+
+AI assisted drafting and editing. Before promotion the editor should approve attribution, conflicts, citations and corrections. Follow docs/editorial-charter.md. Article graphics explain cases or attributed counts. They do not constitute independent validation.
